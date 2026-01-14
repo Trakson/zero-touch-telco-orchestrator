@@ -1,0 +1,17 @@
+- name: reroute_on_congestion
+  when:
+    incident_type: CONGESTION
+    severity_gte: 2
+  then:
+    action: REROUTE
+    params:
+      strategy: shortest_path_avoid_congested
+
+- name: rate_limit_on_loss
+  when:
+    incident_type: HIGH_LOSS
+    severity_gte: 1
+  then:
+    action: RATE_LIMIT
+    params:
+      limit_mbps: 50
